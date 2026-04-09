@@ -15,7 +15,7 @@ export async function performOCR(buffer: Buffer): Promise<string> {
       Authorization: `Bearer ${OCR_SERVICE_KEY}`,
       "Content-Type": "application/octet-stream",
     },
-    body: buffer,
+    body: buffer as unknown as BodyInit,
   });
 
   if (!response.ok) {
